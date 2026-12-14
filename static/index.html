@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Task Tracker home"><span class="brand-mark">✓</span> Task<span>board</span></a>
+      <div class="header-note"><span class="live-dot"></span> Saved to your database</div>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Make room for<br><span>what matters.</span></h1><p class="subheading">A little progress, every day.</p></div>
+      <div class="progress-card"><div class="progress-top"><span>YOUR PROGRESS</span><strong id="progress-count">0 / 0</strong></div><div class="progress-track"><div id="progress-bar"></div></div><p id="progress-message">Add a task to get started.</p></div>
+    </section>
+    <section class="workspace">
+      <section class="panel composer-panel" aria-labelledby="form-heading">
+        <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="form-heading">Add a task</h2></div><span class="plus-icon">＋</span></div>
+        <form id="task-form">
+          <label for="title">Task name <span class="required">*</span></label>
+          <input id="title" name="title" maxlength="100" placeholder="e.g. Prepare project proposal" required>
+          <label for="description">A few details <span class="optional">OPTIONAL</span></label>
+          <textarea id="description" name="description" maxlength="1000" rows="4" placeholder="Add a note or next step..."></textarea>
+          <button class="primary-button" type="submit"><span>＋</span> Add to my list</button>
+          <p class="form-hint">Your tasks stay here, even after you close the page.</p>
+        </form>
+      </section>
+      <section class="tasks-area" aria-labelledby="tasks-heading">
+        <div class="tasks-header"><div><p class="eyebrow">YOUR DAY, YOUR PACE</p><h2 id="tasks-heading">My tasks <span id="task-total" class="count-pill">0</span></h2></div><div class="filters" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">To do</button><button class="filter" data-filter="completed">Done</button></div></div>
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer>Small steps add up. <span>One task at a time.</span></footer>
+  </main>
+  <dialog id="edit-dialog" class="edit-dialog">
+    <form id="edit-form" method="dialog"><div class="section-heading"><div><p class="eyebrow">MAKE A CHANGE</p><h2>Edit task</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close">×</button></div>
+      <input type="hidden" id="edit-id"><label for="edit-title">Task name <span class="required">*</span></label><input id="edit-title" maxlength="100" required>
+      <label for="edit-description">A few details <span class="optional">OPTIONAL</span></label><textarea id="edit-description" maxlength="1000" rows="4"></textarea>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-edit">Cancel</button><button class="primary-button" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
